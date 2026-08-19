@@ -125,6 +125,8 @@ in
       go-grip
       starship
       polysh
+      ripgrep
+      kepubify
     ]);
 
   home.stateVersion = "25.05";
