@@ -127,6 +127,7 @@ in
       polysh
       ripgrep
       kepubify
+      llmfit
     ]);
 
   home.stateVersion = "25.05";
