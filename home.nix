@@ -128,6 +128,7 @@ in
       ripgrep
       kepubify
       llmfit
+      tirith
     ]);
 
   home.stateVersion = "25.05";
