@@ -119,7 +119,6 @@ in
       zk
       zoxide
       kubernetes-helm
-      gcx
       mosh
       qrcode
       go-grip
