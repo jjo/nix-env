@@ -1,15 +1,18 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, sofka, ... }:
 let
   # Gate packages that may not exist on older nixpkgs releases (26.05-darwin).
   maybe = name: lib.optionals (builtins.hasAttr name pkgs) [ (builtins.getAttr name pkgs) ];
   # Linux-only packages (unavailable/broken on x86_64-darwin)
-  linuxOnly = lib.optionals pkgs.stdenv.isLinux (with pkgs; [
+  linuxOnly = lib.optionals pkgs.stdenv.hostPlatform.isLinux (with pkgs; [
     calicoctl nerdctl opencode goofys foundry emscripten devcontainer xpra pmbootstrap
-  ]);
+  ]) ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    # sofka flake has no x86_64-darwin output
+    sofka.packages.${pkgs.stdenv.hostPlatform.system}.sofka
+  ];
 in
 {
   home.username = "jjo";
-  home.homeDirectory = if pkgs.stdenv.isDarwin then "/Users/jjo" else "/home/jjo";
+  home.homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/jjo" else "/home/jjo";
   # HM 26.11 on nixpkgs 26.05-darwin triggers a version mismatch warning; safe to ignore.
   home.enableNixpkgsReleaseCheck = false;
   programs.home-manager.enable = true;
@@ -128,6 +131,7 @@ in
       kepubify
       llmfit
       tirith
+      nodejs_22
     ]);
 
   home.stateVersion = "25.05";
